@@ -1,0 +1,152 @@
+:root {
+  --background: #ffffff;
+  --foreground: #0b0d13;
+  --primary: #2563eb;
+  --indigo: #4f46e5;
+  --radius: 0.5rem;
+  --border: #e5e7eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(to bottom right, #eff6ff, #e0e7ff, #f5f3ff);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI','Roboto','Ubuntu',sans-serif;
+}
+
+/* Layout */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Cards & UI */
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  border: none;
+  border-radius: var(--radius);
+  padding: .6rem 1rem;
+  cursor: pointer;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.button:hover { transform: scale(1.03); }
+.button:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+.button.primary {
+  background: linear-gradient(to right, var(--primary), var(--indigo));
+  color: white;
+}
+.button.outline {
+  background: #fff;
+  border: 1px solid var(--border);
+}
+.button.danger {
+  background: #dc2626;
+  color: #fff;
+}
+.button.success {
+  background: #16a34a;
+  color: #fff;
+}
+
+.input, .select {
+  width: 100%;
+  padding: .6rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .25rem .6rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.badge.pending { background:#fef3c7; color:#92400e; border-color:#fcd34d; }
+.badge.approved { background:#d1fae5; color:#065f46; border-color:#34d399; }
+.badge.rejected { background:#fee2e2; color:#991b1b; border-color:#fca5a5; }
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table th {
+  text-align: left;
+  padding: .9rem;
+  color: white;
+  background: linear-gradient(to right,#2563eb,#4f46e5);
+  font-size: .9rem;
+}
+.table td {
+  padding: .9rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Calendar */
+.calendar-container { background:#fff; border-radius: var(--radius); box-shadow:0 4px 10px rgba(0,0,0,.08); padding:1rem; }
+.calendar-header {
+  display:flex; justify-content:space-between; align-items:center;
+  background:#f9fafb; padding:.75rem; border-radius: .5rem; margin-bottom:1rem;
+}
+.calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:.4rem; }
+.calendar-weekday { text-align:center; font-weight:700; color:#9ca3af; font-size:.75rem; padding:.4rem 0; }
+.day-cell {
+  aspect-ratio: 1 / 1;
+  display:flex; align-items:center; justify-content:center;
+  border:1px solid var(--border); border-radius:.5rem;
+  font-weight:600; font-size:.9rem; color:#374151; background:#fff;
+}
+.day-cell.invalid { background:#f3f4f6; color:#9ca3af; border-color:transparent; }
+.day-cell.selected { background:#22c55e; color:#fff; border-color:#15803d; }
+.day-cell.unavailable { background:#fee2e2; color:#b91c1c; border-color:#fecaca; position:relative; }
+.day-cell.unavailable::after { content:""; position:absolute; width:100%; height:2px; background:#ef4444; transform:rotate(45deg); opacity:.4; }
+
+/* Legend */
+.legend { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1rem; font-size:.85rem; }
+.legend-item { display:flex; align-items:center; gap:.5rem; }
+.legend-box { width:12px; height:12px; border-radius:2px; }
+
+/* Toast */
+.toast {
+  margin-top: .75rem;
+  padding: .6rem .8rem;
+  border-radius: .5rem;
+  font-size: .9rem;
+}
+.toast.error { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; }
+.toast.success { background:#d1fae5; color:#065f46; border:1px solid #34d399; }
+
+/* Headers */
+.header {
+  background:#fff; box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+.header-inner { display:flex; align-items:center; justify-content:space-between; padding:1rem; }
+
+.grid {
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-1 { grid-template-columns: 1fr; }
+@media (max-width: 768px) { .grid, .grid-2 { grid-template-columns: 1fr; } }
